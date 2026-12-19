@@ -136,7 +136,20 @@ python -m pytest -v
 ---
 
 ## 8. Screenshots
-*(Add screenshots of the Dashboard, Crop Recommendation, Yield Prediction, Crop Clustering Dendrogram, and Model Comparison pages here before final submission.)*
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Crop Clustering
+![Crop Clustering](screenshots/crop-clustering.png)
+
+### Model Comparison
+![Model Comparison](screenshots/model-comparison.png)
+
+### Prediction History
+![Prediction History](screenshots/prediction-history.png)
+
+### Dataset Information
+![Dataset Information](screenshots/dataset-information.png)
 
 ---
 
