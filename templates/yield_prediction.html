@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Yield Prediction{% endblock %}
+{% block page_title %}Crop Yield Prediction (Regression){% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="card-header">
+        <h2>Historical Pakistan Crop Yield Input</h2>
+        <button type="button" id="loadYieldSampleBtn" class="btn btn-secondary btn-sm">Load sample values</button>
+    </div>
+    <div class="card-body">
+        <p class="muted-text">
+            Predict national-level crop yield in <strong>kg/ha</strong> using crop, crop group, year (1961&ndash;2035), and area harvested in hectares.
+        </p>
+
+        <div id="yieldErrorAlert" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="yieldForm" class="form-grid" novalidate>
+            <div class="form-group">
+                <label for="crop">Crop</label>
+                <select id="crop" name="crop" required>
+                    <option value="">Loading crop options...</option>
+                </select>
+                <span class="field-help">79 crops from pak_crops.csv</span>
+                <span class="field-error" id="err-crop"></span>
+            </div>
+            <div class="form-group">
+                <label for="crop_group">Crop Group</label>
+                <select id="crop_group" name="crop_group" required>
+                    <option value="">Loading crop groups...</option>
+                </select>
+                <span class="field-help">Must match the selected crop's FAO group</span>
+                <span class="field-error" id="err-crop_group"></span>
+            </div>
+            <div class="form-group">
+                <label for="year">Year</label>
+                <input type="number" id="year" name="year" min="1961" max="2035" step="1" required placeholder="e.g. 2023">
+                <span class="field-help">1961&ndash;2024 historical; 2025&ndash;2035 extrapolation</span>
+                <span class="field-error" id="err-year"></span>
+            </div>
+            <div class="form-group">
+                <label for="area_harvested_ha">Area Harvested (hectares)</label>
+                <input type="number" id="area_harvested_ha" name="area_harvested_ha" step="any" min="0.1" required placeholder="e.g. 9000000">
+                <span class="field-help">National harvested area in hectares (e.g. Wheat is around 9,000,000 ha)</span>
+                <span class="field-error" id="err-area_harvested_ha"></span>
+            </div>
+            <div class="form-actions">
+                <button type="submit" id="yieldSubmitBtn" class="btn btn-primary">Predict Yield</button>
+                <button type="reset" id="yieldResetBtn" class="btn">Clear Form</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h2>Yield Prediction Results</h2>
+        <span class="badge badge-green" id="yieldBestModelBadge">Best model: Random Forest Regressor</span>
+    </div>
+    <div class="card-body">
+        <div id="yieldWarningAlert" class="alert alert-warning hidden" role="status"></div>
+
+        <div id="yieldEmptyState" class="empty-state-box">
+            Select a crop, crop group, year, and area harvested above to view the predicted yield (kg/ha) from all 6 regression models.
+        </div>
+
+        <div id="yieldResultSection" class="hidden">
+            <div class="yield-highlight">
+                <span class="kpi-label">Predicted Yield (Best Model)</span>
+                <div class="yield-number" id="yieldHeadlineValue">-- kg/ha</div>
+                <span class="muted-text" id="yieldBestModelNote"></span>
+            </div>
+
+            <h3 style="font-size: 0.96rem; color: var(--deep-green); margin-bottom: 10px;">All 6 Regressors &mdash; Predicted Yield (kg/ha)</h3>
+            <p class="muted-text" style="margin-bottom: 10px;">
+                Note: Tree-based models (Decision Tree, Random Forest, Bagging, AdaBoost) cannot extend yield trends beyond the 1961&ndash;2024 training years.
+            </p>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Regressor Model</th>
+                            <th>Predicted Yield (kg/ha)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="yieldModelsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/yield.js') }}"></script>
+{% endblock %}

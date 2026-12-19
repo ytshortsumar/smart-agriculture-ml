@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction History{% endblock %}
+{% block page_title %}Prediction History{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="card-header">
+        <h2>Saved Predictions (SQLite)</h2>
+        <div style="display: flex; gap: 8px;">
+            <button type="button" id="refreshHistoryBtn" class="btn btn-sm">Refresh</button>
+            <button type="button" id="clearHistoryBtn" class="btn btn-danger btn-sm">Clear All History</button>
+        </div>
+    </div>
+    <div class="card-body">
+        <div id="historyErrorAlert" class="alert alert-error hidden" role="alert"></div>
+
+        <div id="historyEmptyState" class="empty-state-box">
+            No prediction history records found yet. Run a Crop Recommendation or Yield Prediction to store records here.
+        </div>
+
+        <div id="historyTableWrapper" class="table-responsive hidden">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Date (PKT)</th>
+                        <th>Module</th>
+                        <th>Input Summary</th>
+                        <th>Result Summary</th>
+                        <th>Model</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<div id="historyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal-card">
+        <div class="card-header">
+            <h2 id="historyModalTitle">Prediction Details</h2>
+            <button type="button" id="closeHistoryModalBtn" class="btn btn-sm">Close</button>
+        </div>
+        <div class="card-body" id="historyModalBody"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

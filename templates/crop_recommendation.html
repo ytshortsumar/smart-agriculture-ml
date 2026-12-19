@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Crop Recommendation{% endblock %}
+{% block page_title %}Crop Recommendation (Classification){% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="card-header">
+        <h2>Soil &amp; Weather Input</h2>
+        <button type="button" id="loadSampleBtn" class="btn btn-secondary btn-sm">Load sample values</button>
+    </div>
+    <div class="card-body">
+        <p class="muted-text">
+            Enter soil nutrient ratios and weather conditions to get top-3 crop recommendations from the best classifier and individual predictions from all 7 models.
+        </p>
+
+        <div id="cropErrorAlert" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="cropForm" class="form-grid" novalidate>
+            <div class="form-group">
+                <label for="N">Nitrogen (N) &mdash; ratio</label>
+                <input type="number" id="N" name="N" step="any" min="0" required placeholder="e.g. 90">
+                <span class="field-help">Soil nitrogen content (&ge; 0)</span>
+                <span class="field-error" id="err-N"></span>
+            </div>
+            <div class="form-group">
+                <label for="P">Phosphorus (P) &mdash; ratio</label>
+                <input type="number" id="P" name="P" step="any" min="0" required placeholder="e.g. 42">
+                <span class="field-help">Soil phosphorus content (&ge; 0)</span>
+                <span class="field-error" id="err-P"></span>
+            </div>
+            <div class="form-group">
+                <label for="K">Potassium (K) &mdash; ratio</label>
+                <input type="number" id="K" name="K" step="any" min="0" required placeholder="e.g. 43">
+                <span class="field-help">Soil potassium content (&ge; 0)</span>
+                <span class="field-error" id="err-K"></span>
+            </div>
+            <div class="form-group">
+                <label for="temperature">Temperature (&deg;C)</label>
+                <input type="number" id="temperature" name="temperature" step="any" min="-10" max="60" required placeholder="e.g. 20.8">
+                <span class="field-help">Ambient temperature (-10 to 60 &deg;C)</span>
+                <span class="field-error" id="err-temperature"></span>
+            </div>
+            <div class="form-group">
+                <label for="humidity">Humidity (%)</label>
+                <input type="number" id="humidity" name="humidity" step="any" min="0" max="100" required placeholder="e.g. 82">
+                <span class="field-help">Relative humidity (0 to 100%)</span>
+                <span class="field-error" id="err-humidity"></span>
+            </div>
+            <div class="form-group">
+                <label for="ph">Soil pH (0&ndash;14)</label>
+                <input type="number" id="ph" name="ph" step="any" min="0" max="14" required placeholder="e.g. 6.5">
+                <span class="field-help">Soil acidity/alkalinity (0 to 14)</span>
+                <span class="field-error" id="err-ph"></span>
+            </div>
+            <div class="form-group">
+                <label for="rainfall">Rainfall (mm)</label>
+                <input type="number" id="rainfall" name="rainfall" step="any" min="0" required placeholder="e.g. 202.9">
+                <span class="field-help">Precipitation in millimetres (&ge; 0 mm)</span>
+                <span class="field-error" id="err-rainfall"></span>
+            </div>
+            <div class="form-actions">
+                <button type="submit" id="cropSubmitBtn" class="btn btn-primary">Recommend Crops</button>
+                <button type="reset" id="cropResetBtn" class="btn">Clear Form</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h2>Recommendation Results</h2>
+        <span class="badge badge-green" id="cropBestModelBadge">Best model: Random Forest</span>
+    </div>
+    <div class="card-body">
+        <div id="cropWarningAlert" class="alert alert-warning hidden" role="status"></div>
+        <div id="cropEmptyState" class="empty-state-box">
+            Submit soil and weather values above (or click <strong>Load sample values</strong>) to view top-3 recommended crops and all 7 classifier predictions.
+        </div>
+
+        <div id="cropResultSection" class="hidden">
+            <h3 style="font-size: 0.96rem; color: var(--deep-green); margin-bottom: 10px;">Top 3 Recommended Crops</h3>
+            <div id="top3Container" class="top3-grid"></div>
+
+            <h3 style="font-size: 0.96rem; color: var(--deep-green); margin-bottom: 10px;">All 7 Classifiers &mdash; Individual Predictions</h3>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Classifier Model</th>
+                            <th>Predicted Crop</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cropModelsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/crop.js') }}"></script>
+{% endblock %}

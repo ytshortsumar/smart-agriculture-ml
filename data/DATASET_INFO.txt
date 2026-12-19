@@ -1,0 +1,18 @@
+Smart Agriculture ML Project - Datasets (downloaded and verified 2026-12-19)
+
+1) crop_recommendation.csv
+Rows: 2200, Columns: 8, Missing: 0, Duplicates: 0
+Columns: N, P, K, temperature, humidity, ph, rainfall, label
+Target: label (22 crops, 100 rows each)
+Crops: apple, banana, blackgram, chickpea, coconut, coffee, cotton, grapes, jute, kidneybeans, lentil, maize, mango, mothbeans, mungbean, muskmelon, orange, papaya, pigeonpeas, pomegranate, rice, watermelon
+Note: No wheat or sugarcane. Origin is disputed in sources, do not claim it was collected from Sahiwal farmers.
+Source used for download: https://huggingface.co/datasets/randalakab/Crop-recommendation
+
+2) pak_crops.csv (Pakistan crop production, FAOSTAT)
+Rows: 4202, Columns: 10, Missing: 0, Duplicates: 0
+Columns: crop, crop_group, fao_item_code, year, area_harvested_ha, area_harvested_flag, production_tonnes, production_flag, yield_kg_per_ha, yield_flag
+Target: yield_kg_per_ha
+Coverage: 79 crops, years 1961-2024, Pakistan national level (no provincial breakdown)
+IMPORTANT: Do NOT use production_tonnes as an input feature. Yield = production / area, so using production leaks the answer.
+Usable inputs: crop, crop_group, year, area_harvested_ha
+Source: FAO FAOSTAT via https://www.kaggle.com/datasets/junaidaslam00/pakistan-crop-production (CC BY 4.0)

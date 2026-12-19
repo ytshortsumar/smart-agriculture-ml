@@ -1,0 +1,1863 @@
+{
+  "module": "clustering",
+  "dataset": "pak_crops.csv",
+  "algorithm": "AgglomerativeClustering (Ward linkage, Euclidean distance)",
+  "n_clusters": 3,
+  "total_crops": 79,
+  "features": [
+    "log_mean_area_ha",
+    "log_mean_yield_kg_per_ha",
+    "log_yield_std_kg_per_ha"
+  ],
+  "log_transform_note": "log1p applied to mean_area_ha, mean_yield_kg_per_ha, and yield_std_kg_per_ha before StandardScaler",
+  "metrics": {
+    "silhouette_score": 0.5003,
+    "davies_bouldin_index": 0.7036
+  },
+  "cluster_summaries": [
+    {
+      "cluster_id": 0,
+      "crop_count": 49,
+      "mean_area_ha": 39127.83,
+      "mean_yield_kg_per_ha": 10390.35,
+      "mean_yield_std": 2727.77,
+      "crops": [
+        "Almonds, in shell",
+        "Apples",
+        "Apricots",
+        "Bananas",
+        "Cabbages",
+        "Cantaloupes and other melons",
+        "Carrots and turnips",
+        "Cauliflowers and broccoli",
+        "Cherries",
+        "Coconuts, in shell",
+        "Cucumbers and gherkins",
+        "Dates",
+        "Edible roots and tubers with high starch or inulin content, n.e.c., fresh",
+        "Eggplants (aubergines)",
+        "Figs",
+        "Grapes",
+        "Green garlic",
+        "Lemons and limes",
+        "Mangoes, guavas and mangosteens",
+        "Okra",
+        "Olives",
+        "Onions and shallots, dry (excluding dehydrated)",
+        "Oranges",
+        "Other beans, green",
+        "Other berries and fruits of the genus vaccinium n.e.c.",
+        "Other citrus fruit, n.e.c.",
+        "Other fruits, n.e.c.",
+        "Other stimulant, spice and aromatic crops, n.e.c.",
+        "Other tropical fruits, n.e.c.",
+        "Other vegetables, fresh n.e.c.",
+        "Papayas",
+        "Peaches and nectarines",
+        "Pears",
+        "Peas, green",
+        "Persimmons",
+        "Pistachios, in shell",
+        "Plums and sloes",
+        "Pomelos and grapefruits",
+        "Potatoes",
+        "Pumpkins, squash and gourds",
+        "Spinach",
+        "Strawberries",
+        "Sugar beet",
+        "Sugar cane",
+        "Sweet potatoes",
+        "Tangerines, mandarins, clementines",
+        "Tomatoes",
+        "Walnuts, in shell",
+        "Watermelons"
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "crop_count": 19,
+      "mean_area_ha": 886236.55,
+      "mean_yield_kg_per_ha": 1107.39,
+      "mean_yield_std": 333.82,
+      "crops": [
+        "Barley",
+        "Beans, dry",
+        "Chick peas, dry",
+        "Chillies and peppers, dry (Capsicum spp., Pimenta spp.), raw",
+        "Groundnuts, excluding shelled",
+        "Lentils, dry",
+        "Maize (corn)",
+        "Millet",
+        "Other oil seeds, n.e.c.",
+        "Other pulses n.e.c.",
+        "Peas, dry",
+        "Rape or colza seed",
+        "Rice",
+        "Seed cotton, unginned",
+        "Sesame seed",
+        "Sorghum",
+        "Sunflower seed",
+        "Unmanufactured tobacco",
+        "Wheat"
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "crop_count": 11,
+      "mean_area_ha": 3037.85,
+      "mean_yield_kg_per_ha": 778.94,
+      "mean_yield_std": 165.17,
+      "crops": [
+        "Castor oil seeds",
+        "Ginger, raw",
+        "Hempseed",
+        "Jute, raw or retted",
+        "Kenaf, and other textile bast fibres, raw or retted",
+        "Lettuce and chicory",
+        "Linseed",
+        "Other nuts (excluding wild edible nuts and groundnuts), in shell, n.e.c.",
+        "Pigeon peas, dry",
+        "Safflower seed",
+        "Soya beans"
+      ]
+    }
+  ],
+  "crop_assignments": [
+    {
+      "crop": "Almonds, in shell",
+      "crop_group": "tree_nut",
+      "cluster_id": 0,
+      "mean_area_ha": 7890.33,
+      "mean_yield_kg_per_ha": 3161.48,
+      "yield_std_kg_per_ha": 904.23
+    },
+    {
+      "crop": "Apples",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 45899.11,
+      "mean_yield_kg_per_ha": 7993.86,
+      "yield_std_kg_per_ha": 2837.49
+    },
+    {
+      "crop": "Apricots",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 11912.22,
+      "mean_yield_kg_per_ha": 9710.84,
+      "yield_std_kg_per_ha": 3072.88
+    },
+    {
+      "crop": "Bananas",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 21502.12,
+      "mean_yield_kg_per_ha": 6604.28,
+      "yield_std_kg_per_ha": 2376.88
+    },
+    {
+      "crop": "Barley",
+      "crop_group": "cereal",
+      "cluster_id": 1,
+      "mean_area_ha": 136458.27,
+      "mean_yield_kg_per_ha": 828.07,
+      "yield_std_kg_per_ha": 155.49
+    },
+    {
+      "crop": "Beans, dry",
+      "crop_group": "pulse",
+      "cluster_id": 1,
+      "mean_area_ha": 182739.7,
+      "mean_yield_kg_per_ha": 536.15,
+      "yield_std_kg_per_ha": 117.07
+    },
+    {
+      "crop": "Cabbages",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 3853.27,
+      "mean_yield_kg_per_ha": 15589.33,
+      "yield_std_kg_per_ha": 3696.7
+    },
+    {
+      "crop": "Cantaloupes and other melons",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 16397.58,
+      "mean_yield_kg_per_ha": 13816.9,
+      "yield_std_kg_per_ha": 2209.91
+    },
+    {
+      "crop": "Carrots and turnips",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 21168.49,
+      "mean_yield_kg_per_ha": 18195.19,
+      "yield_std_kg_per_ha": 2827.98
+    },
+    {
+      "crop": "Castor oil seeds",
+      "crop_group": "oilseed",
+      "cluster_id": 2,
+      "mean_area_ha": 10608.39,
+      "mean_yield_kg_per_ha": 780.95,
+      "yield_std_kg_per_ha": 147.23
+    },
+    {
+      "crop": "Cauliflowers and broccoli",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 9994.13,
+      "mean_yield_kg_per_ha": 18193.52,
+      "yield_std_kg_per_ha": 2961.43
+    },
+    {
+      "crop": "Cherries",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 704.53,
+      "mean_yield_kg_per_ha": 2601.58,
+      "yield_std_kg_per_ha": 883.83
+    },
+    {
+      "crop": "Chick peas, dry",
+      "crop_group": "pulse",
+      "cluster_id": 1,
+      "mean_area_ha": 1018748.73,
+      "mean_yield_kg_per_ha": 499.03,
+      "yield_std_kg_per_ha": 123.55
+    },
+    {
+      "crop": "Chillies and peppers, dry (Capsicum spp., Pimenta spp.), raw",
+      "crop_group": "spice",
+      "cluster_id": 1,
+      "mean_area_ha": 55652.5,
+      "mean_yield_kg_per_ha": 1729.71,
+      "yield_std_kg_per_ha": 412.12
+    },
+    {
+      "crop": "Coconuts, in shell",
+      "crop_group": "oilseed",
+      "cluster_id": 0,
+      "mean_area_ha": 1014.98,
+      "mean_yield_kg_per_ha": 5764.07,
+      "yield_std_kg_per_ha": 3380.2
+    },
+    {
+      "crop": "Cucumbers and gherkins",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 1723.96,
+      "mean_yield_kg_per_ha": 13462.93,
+      "yield_std_kg_per_ha": 8021.5
+    },
+    {
+      "crop": "Dates",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 56435.78,
+      "mean_yield_kg_per_ha": 7021.61,
+      "yield_std_kg_per_ha": 1323.73
+    },
+    {
+      "crop": "Edible roots and tubers with high starch or inulin content, n.e.c., fresh",
+      "crop_group": "root_tuber",
+      "cluster_id": 0,
+      "mean_area_ha": 12164.84,
+      "mean_yield_kg_per_ha": 20757.11,
+      "yield_std_kg_per_ha": 9642.7
+    },
+    {
+      "crop": "Eggplants (aubergines)",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 7387.36,
+      "mean_yield_kg_per_ha": 10962.17,
+      "yield_std_kg_per_ha": 1512.02
+    },
+    {
+      "crop": "Figs",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 126.04,
+      "mean_yield_kg_per_ha": 5230.93,
+      "yield_std_kg_per_ha": 2340.28
+    },
+    {
+      "crop": "Ginger, raw",
+      "crop_group": "spice",
+      "cluster_id": 2,
+      "mean_area_ha": 121.13,
+      "mean_yield_kg_per_ha": 466.87,
+      "yield_std_kg_per_ha": 135.25
+    },
+    {
+      "crop": "Grapes",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 8058.06,
+      "mean_yield_kg_per_ha": 7628.06,
+      "yield_std_kg_per_ha": 2895.32
+    },
+    {
+      "crop": "Green garlic",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 6206.75,
+      "mean_yield_kg_per_ha": 8427.69,
+      "yield_std_kg_per_ha": 1816.11
+    },
+    {
+      "crop": "Groundnuts, excluding shelled",
+      "crop_group": "oilseed",
+      "cluster_id": 1,
+      "mean_area_ha": 75219.14,
+      "mean_yield_kg_per_ha": 1103.17,
+      "yield_std_kg_per_ha": 217.71
+    },
+    {
+      "crop": "Hempseed",
+      "crop_group": "oilseed",
+      "cluster_id": 2,
+      "mean_area_ha": 2133.11,
+      "mean_yield_kg_per_ha": 627.16,
+      "yield_std_kg_per_ha": 63.37
+    },
+    {
+      "crop": "Jute, raw or retted",
+      "crop_group": "fibre",
+      "cluster_id": 2,
+      "mean_area_ha": 402.98,
+      "mean_yield_kg_per_ha": 999.6,
+      "yield_std_kg_per_ha": 139.94
+    },
+    {
+      "crop": "Kenaf, and other textile bast fibres, raw or retted",
+      "crop_group": "fibre",
+      "cluster_id": 2,
+      "mean_area_ha": 5363.33,
+      "mean_yield_kg_per_ha": 652.59,
+      "yield_std_kg_per_ha": 47.19
+    },
+    {
+      "crop": "Lemons and limes",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 7546.73,
+      "mean_yield_kg_per_ha": 8945.89,
+      "yield_std_kg_per_ha": 2809.63
+    },
+    {
+      "crop": "Lentils, dry",
+      "crop_group": "pulse",
+      "cluster_id": 1,
+      "mean_area_ha": 54110.83,
+      "mean_yield_kg_per_ha": 467.2,
+      "yield_std_kg_per_ha": 94.82
+    },
+    {
+      "crop": "Lettuce and chicory",
+      "crop_group": "vegetable",
+      "cluster_id": 2,
+      "mean_area_ha": 182.33,
+      "mean_yield_kg_per_ha": 1219.09,
+      "yield_std_kg_per_ha": 130.25
+    },
+    {
+      "crop": "Linseed",
+      "crop_group": "oilseed",
+      "cluster_id": 2,
+      "mean_area_ha": 6562.42,
+      "mean_yield_kg_per_ha": 587.33,
+      "yield_std_kg_per_ha": 86.9
+    },
+    {
+      "crop": "Maize (corn)",
+      "crop_group": "cereal",
+      "cluster_id": 1,
+      "mean_area_ha": 908580.47,
+      "mean_yield_kg_per_ha": 2372.61,
+      "yield_std_kg_per_ha": 1639.46
+    },
+    {
+      "crop": "Mangoes, guavas and mangosteens",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 121164.8,
+      "mean_yield_kg_per_ha": 9306.97,
+      "yield_std_kg_per_ha": 1863.55
+    },
+    {
+      "crop": "Millet",
+      "crop_group": "cereal",
+      "cluster_id": 1,
+      "mean_area_ha": 521691.83,
+      "mean_yield_kg_per_ha": 553.39,
+      "yield_std_kg_per_ha": 168.89
+    },
+    {
+      "crop": "Okra",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 13462.07,
+      "mean_yield_kg_per_ha": 8295.44,
+      "yield_std_kg_per_ha": 1233.37
+    },
+    {
+      "crop": "Olives",
+      "crop_group": "oilseed",
+      "cluster_id": 0,
+      "mean_area_ha": 2945.5,
+      "mean_yield_kg_per_ha": 2734.55,
+      "yield_std_kg_per_ha": 1102.31
+    },
+    {
+      "crop": "Onions and shallots, dry (excluding dehydrated)",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 77389.75,
+      "mean_yield_kg_per_ha": 12017.53,
+      "yield_std_kg_per_ha": 1937.82
+    },
+    {
+      "crop": "Oranges",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 81919.44,
+      "mean_yield_kg_per_ha": 8705.43,
+      "yield_std_kg_per_ha": 3184.55
+    },
+    {
+      "crop": "Other beans, green",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 1830.51,
+      "mean_yield_kg_per_ha": 7501.8,
+      "yield_std_kg_per_ha": 1664.15
+    },
+    {
+      "crop": "Other berries and fruits of the genus vaccinium n.e.c.",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 585.51,
+      "mean_yield_kg_per_ha": 5266.68,
+      "yield_std_kg_per_ha": 1077.74
+    },
+    {
+      "crop": "Other citrus fruit, n.e.c.",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 9150.67,
+      "mean_yield_kg_per_ha": 10293.97,
+      "yield_std_kg_per_ha": 2351.26
+    },
+    {
+      "crop": "Other fruits, n.e.c.",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 40106.91,
+      "mean_yield_kg_per_ha": 5868.33,
+      "yield_std_kg_per_ha": 1017.4
+    },
+    {
+      "crop": "Other nuts (excluding wild edible nuts and groundnuts), in shell, n.e.c.",
+      "crop_group": "tree_nut",
+      "cluster_id": 2,
+      "mean_area_ha": 4527.52,
+      "mean_yield_kg_per_ha": 1096.07,
+      "yield_std_kg_per_ha": 301.89
+    },
+    {
+      "crop": "Other oil seeds, n.e.c.",
+      "crop_group": "oilseed",
+      "cluster_id": 1,
+      "mean_area_ha": 432316.56,
+      "mean_yield_kg_per_ha": 781.24,
+      "yield_std_kg_per_ha": 23.91
+    },
+    {
+      "crop": "Other pulses n.e.c.",
+      "crop_group": "pulse",
+      "cluster_id": 1,
+      "mean_area_ha": 242519.44,
+      "mean_yield_kg_per_ha": 714.19,
+      "yield_std_kg_per_ha": 141.35
+    },
+    {
+      "crop": "Other stimulant, spice and aromatic crops, n.e.c.",
+      "crop_group": "spice",
+      "cluster_id": 0,
+      "mean_area_ha": 11301.17,
+      "mean_yield_kg_per_ha": 3336.03,
+      "yield_std_kg_per_ha": 1555.48
+    },
+    {
+      "crop": "Other tropical fruits, n.e.c.",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 20703.92,
+      "mean_yield_kg_per_ha": 6822.64,
+      "yield_std_kg_per_ha": 1319.67
+    },
+    {
+      "crop": "Other vegetables, fresh n.e.c.",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 70615.02,
+      "mean_yield_kg_per_ha": 12631.36,
+      "yield_std_kg_per_ha": 2649.75
+    },
+    {
+      "crop": "Papayas",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 1389.44,
+      "mean_yield_kg_per_ha": 6139.35,
+      "yield_std_kg_per_ha": 1439.09
+    },
+    {
+      "crop": "Peaches and nectarines",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 6663.98,
+      "mean_yield_kg_per_ha": 7624.64,
+      "yield_std_kg_per_ha": 2444.76
+    },
+    {
+      "crop": "Pears",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 2343.17,
+      "mean_yield_kg_per_ha": 11000.95,
+      "yield_std_kg_per_ha": 2548.34
+    },
+    {
+      "crop": "Peas, dry",
+      "crop_group": "pulse",
+      "cluster_id": 1,
+      "mean_area_ha": 131433.02,
+      "mean_yield_kg_per_ha": 540.23,
+      "yield_std_kg_per_ha": 89.98
+    },
+    {
+      "crop": "Peas, green",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 15803.73,
+      "mean_yield_kg_per_ha": 6645.6,
+      "yield_std_kg_per_ha": 666.11
+    },
+    {
+      "crop": "Persimmons",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 2920.25,
+      "mean_yield_kg_per_ha": 7620.55,
+      "yield_std_kg_per_ha": 529.03
+    },
+    {
+      "crop": "Pigeon peas, dry",
+      "crop_group": "pulse",
+      "cluster_id": 2,
+      "mean_area_ha": 979.07,
+      "mean_yield_kg_per_ha": 632.79,
+      "yield_std_kg_per_ha": 115.24
+    },
+    {
+      "crop": "Pistachios, in shell",
+      "crop_group": "tree_nut",
+      "cluster_id": 0,
+      "mean_area_ha": 137.04,
+      "mean_yield_kg_per_ha": 2606.07,
+      "yield_std_kg_per_ha": 940.51
+    },
+    {
+      "crop": "Plums and sloes",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 5051.02,
+      "mean_yield_kg_per_ha": 11097.35,
+      "yield_std_kg_per_ha": 3127.46
+    },
+    {
+      "crop": "Pomelos and grapefruits",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 460.11,
+      "mean_yield_kg_per_ha": 6400.17,
+      "yield_std_kg_per_ha": 707.72
+    },
+    {
+      "crop": "Potatoes",
+      "crop_group": "root_tuber",
+      "cluster_id": 0,
+      "mean_area_ha": 95770.2,
+      "mean_yield_kg_per_ha": 14570.04,
+      "yield_std_kg_per_ha": 5482.57
+    },
+    {
+      "crop": "Pumpkins, squash and gourds",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 21574.02,
+      "mean_yield_kg_per_ha": 10436.29,
+      "yield_std_kg_per_ha": 1569.89
+    },
+    {
+      "crop": "Rape or colza seed",
+      "crop_group": "oilseed",
+      "cluster_id": 1,
+      "mean_area_ha": 356064.67,
+      "mean_yield_kg_per_ha": 762.05,
+      "yield_std_kg_per_ha": 240.45
+    },
+    {
+      "crop": "Rice",
+      "crop_group": "cereal",
+      "cluster_id": 1,
+      "mean_area_ha": 2207532.3,
+      "mean_yield_kg_per_ha": 2749.76,
+      "yield_std_kg_per_ha": 727.02
+    },
+    {
+      "crop": "Safflower seed",
+      "crop_group": "oilseed",
+      "cluster_id": 2,
+      "mean_area_ha": 730.0,
+      "mean_yield_kg_per_ha": 815.46,
+      "yield_std_kg_per_ha": 337.28
+    },
+    {
+      "crop": "Seed cotton, unginned",
+      "crop_group": "fibre",
+      "cluster_id": 1,
+      "mean_area_ha": 2400561.69,
+      "mean_yield_kg_per_ha": 1509.08,
+      "yield_std_kg_per_ha": 521.51
+    },
+    {
+      "crop": "Sesame seed",
+      "crop_group": "oilseed",
+      "cluster_id": 1,
+      "mean_area_ha": 81192.0,
+      "mean_yield_kg_per_ha": 409.27,
+      "yield_std_kg_per_ha": 92.32
+    },
+    {
+      "crop": "Sorghum",
+      "crop_group": "cereal",
+      "cluster_id": 1,
+      "mean_area_ha": 363009.28,
+      "mean_yield_kg_per_ha": 601.03,
+      "yield_std_kg_per_ha": 73.18
+    },
+    {
+      "crop": "Soya beans",
+      "crop_group": "oilseed",
+      "cluster_id": 2,
+      "mean_area_ha": 1806.08,
+      "mean_yield_kg_per_ha": 690.43,
+      "yield_std_kg_per_ha": 312.38
+    },
+    {
+      "crop": "Spinach",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 6648.84,
+      "mean_yield_kg_per_ha": 10489.94,
+      "yield_std_kg_per_ha": 2030.47
+    },
+    {
+      "crop": "Strawberries",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 467.14,
+      "mean_yield_kg_per_ha": 3573.11,
+      "yield_std_kg_per_ha": 927.54
+    },
+    {
+      "crop": "Sugar beet",
+      "crop_group": "sugar",
+      "cluster_id": 0,
+      "mean_area_ha": 6151.08,
+      "mean_yield_kg_per_ha": 26959.08,
+      "yield_std_kg_per_ha": 9627.04
+    },
+    {
+      "crop": "Sugar cane",
+      "crop_group": "sugar",
+      "cluster_id": 0,
+      "mean_area_ha": 890906.7,
+      "mean_yield_kg_per_ha": 46211.2,
+      "yield_std_kg_per_ha": 10987.23
+    },
+    {
+      "crop": "Sunflower seed",
+      "crop_group": "oilseed",
+      "cluster_id": 1,
+      "mean_area_ha": 80637.61,
+      "mean_yield_kg_per_ha": 1010.72,
+      "yield_std_kg_per_ha": 354.66
+    },
+    {
+      "crop": "Sweet potatoes",
+      "crop_group": "root_tuber",
+      "cluster_id": 0,
+      "mean_area_ha": 999.34,
+      "mean_yield_kg_per_ha": 11195.11,
+      "yield_std_kg_per_ha": 2347.28
+    },
+    {
+      "crop": "Tangerines, mandarins, clementines",
+      "crop_group": "fruit",
+      "cluster_id": 0,
+      "mean_area_ha": 108341.92,
+      "mean_yield_kg_per_ha": 10164.12,
+      "yield_std_kg_per_ha": 3407.12
+    },
+    {
+      "crop": "Tomatoes",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 37809.29,
+      "mean_yield_kg_per_ha": 10008.28,
+      "yield_std_kg_per_ha": 913.84
+    },
+    {
+      "crop": "Unmanufactured tobacco",
+      "crop_group": "stimulant",
+      "cluster_id": 1,
+      "mean_area_ha": 50041.12,
+      "mean_yield_kg_per_ha": 1916.8,
+      "yield_std_kg_per_ha": 433.99
+    },
+    {
+      "crop": "Walnuts, in shell",
+      "crop_group": "tree_nut",
+      "cluster_id": 0,
+      "mean_area_ha": 1424.45,
+      "mean_yield_kg_per_ha": 9767.67,
+      "yield_std_kg_per_ha": 890.55
+    },
+    {
+      "crop": "Watermelons",
+      "crop_group": "vegetable",
+      "cluster_id": 0,
+      "mean_area_ha": 21240.44,
+      "mean_yield_kg_per_ha": 19769.67,
+      "yield_std_kg_per_ha": 6604.13
+    },
+    {
+      "crop": "Wheat",
+      "crop_group": "cereal",
+      "cluster_id": 1,
+      "mean_area_ha": 7539985.33,
+      "mean_yield_kg_per_ha": 1956.71,
+      "yield_std_kg_per_ha": 715.0
+    }
+  ],
+  "dendrogram": {
+    "icoord": [
+      [
+        15.0,
+        15.0,
+        25.0,
+        25.0
+      ],
+      [
+        45.0,
+        45.0,
+        55.0,
+        55.0
+      ],
+      [
+        35.0,
+        35.0,
+        50.0,
+        50.0
+      ],
+      [
+        20.0,
+        20.0,
+        42.5,
+        42.5
+      ],
+      [
+        5.0,
+        5.0,
+        31.25,
+        31.25
+      ],
+      [
+        65.0,
+        65.0,
+        75.0,
+        75.0
+      ],
+      [
+        85.0,
+        85.0,
+        95.0,
+        95.0
+      ],
+      [
+        115.0,
+        115.0,
+        125.0,
+        125.0
+      ],
+      [
+        105.0,
+        105.0,
+        120.0,
+        120.0
+      ],
+      [
+        90.0,
+        90.0,
+        112.5,
+        112.5
+      ],
+      [
+        70.0,
+        70.0,
+        101.25,
+        101.25
+      ],
+      [
+        18.125,
+        18.125,
+        85.625,
+        85.625
+      ],
+      [
+        145.0,
+        145.0,
+        155.0,
+        155.0
+      ],
+      [
+        135.0,
+        135.0,
+        150.0,
+        150.0
+      ],
+      [
+        175.0,
+        175.0,
+        185.0,
+        185.0
+      ],
+      [
+        165.0,
+        165.0,
+        180.0,
+        180.0
+      ],
+      [
+        215.0,
+        215.0,
+        225.0,
+        225.0
+      ],
+      [
+        205.0,
+        205.0,
+        220.0,
+        220.0
+      ],
+      [
+        195.0,
+        195.0,
+        212.5,
+        212.5
+      ],
+      [
+        172.5,
+        172.5,
+        203.75,
+        203.75
+      ],
+      [
+        142.5,
+        142.5,
+        188.125,
+        188.125
+      ],
+      [
+        255.0,
+        255.0,
+        265.0,
+        265.0
+      ],
+      [
+        245.0,
+        245.0,
+        260.0,
+        260.0
+      ],
+      [
+        235.0,
+        235.0,
+        252.5,
+        252.5
+      ],
+      [
+        285.0,
+        285.0,
+        295.0,
+        295.0
+      ],
+      [
+        275.0,
+        275.0,
+        290.0,
+        290.0
+      ],
+      [
+        305.0,
+        305.0,
+        315.0,
+        315.0
+      ],
+      [
+        325.0,
+        325.0,
+        335.0,
+        335.0
+      ],
+      [
+        345.0,
+        345.0,
+        355.0,
+        355.0
+      ],
+      [
+        330.0,
+        330.0,
+        350.0,
+        350.0
+      ],
+      [
+        385.0,
+        385.0,
+        395.0,
+        395.0
+      ],
+      [
+        375.0,
+        375.0,
+        390.0,
+        390.0
+      ],
+      [
+        365.0,
+        365.0,
+        382.5,
+        382.5
+      ],
+      [
+        340.0,
+        340.0,
+        373.75,
+        373.75
+      ],
+      [
+        310.0,
+        310.0,
+        356.875,
+        356.875
+      ],
+      [
+        282.5,
+        282.5,
+        333.4375,
+        333.4375
+      ],
+      [
+        243.75,
+        243.75,
+        307.96875,
+        307.96875
+      ],
+      [
+        415.0,
+        415.0,
+        425.0,
+        425.0
+      ],
+      [
+        445.0,
+        445.0,
+        455.0,
+        455.0
+      ],
+      [
+        475.0,
+        475.0,
+        485.0,
+        485.0
+      ],
+      [
+        465.0,
+        465.0,
+        480.0,
+        480.0
+      ],
+      [
+        450.0,
+        450.0,
+        472.5,
+        472.5
+      ],
+      [
+        435.0,
+        435.0,
+        461.25,
+        461.25
+      ],
+      [
+        420.0,
+        420.0,
+        448.125,
+        448.125
+      ],
+      [
+        405.0,
+        405.0,
+        434.0625,
+        434.0625
+      ],
+      [
+        275.859375,
+        275.859375,
+        419.53125,
+        419.53125
+      ],
+      [
+        165.3125,
+        165.3125,
+        347.6953125,
+        347.6953125
+      ],
+      [
+        51.875,
+        51.875,
+        256.50390625,
+        256.50390625
+      ],
+      [
+        495.0,
+        495.0,
+        505.0,
+        505.0
+      ],
+      [
+        515.0,
+        515.0,
+        525.0,
+        525.0
+      ],
+      [
+        500.0,
+        500.0,
+        520.0,
+        520.0
+      ],
+      [
+        545.0,
+        545.0,
+        555.0,
+        555.0
+      ],
+      [
+        535.0,
+        535.0,
+        550.0,
+        550.0
+      ],
+      [
+        585.0,
+        585.0,
+        595.0,
+        595.0
+      ],
+      [
+        575.0,
+        575.0,
+        590.0,
+        590.0
+      ],
+      [
+        565.0,
+        565.0,
+        582.5,
+        582.5
+      ],
+      [
+        542.5,
+        542.5,
+        573.75,
+        573.75
+      ],
+      [
+        510.0,
+        510.0,
+        558.125,
+        558.125
+      ],
+      [
+        625.0,
+        625.0,
+        635.0,
+        635.0
+      ],
+      [
+        615.0,
+        615.0,
+        630.0,
+        630.0
+      ],
+      [
+        605.0,
+        605.0,
+        622.5,
+        622.5
+      ],
+      [
+        645.0,
+        645.0,
+        655.0,
+        655.0
+      ],
+      [
+        665.0,
+        665.0,
+        675.0,
+        675.0
+      ],
+      [
+        650.0,
+        650.0,
+        670.0,
+        670.0
+      ],
+      [
+        695.0,
+        695.0,
+        705.0,
+        705.0
+      ],
+      [
+        725.0,
+        725.0,
+        735.0,
+        735.0
+      ],
+      [
+        715.0,
+        715.0,
+        730.0,
+        730.0
+      ],
+      [
+        700.0,
+        700.0,
+        722.5,
+        722.5
+      ],
+      [
+        745.0,
+        745.0,
+        755.0,
+        755.0
+      ],
+      [
+        775.0,
+        775.0,
+        785.0,
+        785.0
+      ],
+      [
+        765.0,
+        765.0,
+        780.0,
+        780.0
+      ],
+      [
+        750.0,
+        750.0,
+        772.5,
+        772.5
+      ],
+      [
+        711.25,
+        711.25,
+        761.25,
+        761.25
+      ],
+      [
+        685.0,
+        685.0,
+        736.25,
+        736.25
+      ],
+      [
+        660.0,
+        660.0,
+        710.625,
+        710.625
+      ],
+      [
+        613.75,
+        613.75,
+        685.3125,
+        685.3125
+      ],
+      [
+        534.0625,
+        534.0625,
+        649.53125,
+        649.53125
+      ],
+      [
+        154.189453125,
+        154.189453125,
+        591.796875,
+        591.796875
+      ]
+    ],
+    "dcoord": [
+      [
+        0.0,
+        0.3487224593260924,
+        0.3487224593260924,
+        0.0
+      ],
+      [
+        0.0,
+        0.30536503789254327,
+        0.30536503789254327,
+        0.0
+      ],
+      [
+        0.0,
+        0.6904700741427421,
+        0.6904700741427421,
+        0.30536503789254327
+      ],
+      [
+        0.3487224593260924,
+        0.893300175663068,
+        0.893300175663068,
+        0.6904700741427421
+      ],
+      [
+        0.0,
+        1.119503950461055,
+        1.119503950461055,
+        0.893300175663068
+      ],
+      [
+        0.0,
+        0.5098867124453773,
+        0.5098867124453773,
+        0.0
+      ],
+      [
+        0.0,
+        0.22070598646510398,
+        0.22070598646510398,
+        0.0
+      ],
+      [
+        0.0,
+        0.3538252642140954,
+        0.3538252642140954,
+        0.0
+      ],
+      [
+        0.0,
+        0.6856679586931593,
+        0.6856679586931593,
+        0.3538252642140954
+      ],
+      [
+        0.22070598646510398,
+        0.7128327315409049,
+        0.7128327315409049,
+        0.6856679586931593
+      ],
+      [
+        0.5098867124453773,
+        1.3978598155482567,
+        1.3978598155482567,
+        0.7128327315409049
+      ],
+      [
+        1.119503950461055,
+        2.2609674799783823,
+        2.2609674799783823,
+        1.3978598155482567
+      ],
+      [
+        0.0,
+        0.4118427634410081,
+        0.4118427634410081,
+        0.0
+      ],
+      [
+        0.0,
+        0.5761608610703055,
+        0.5761608610703055,
+        0.4118427634410081
+      ],
+      [
+        0.0,
+        0.27276300944741855,
+        0.27276300944741855,
+        0.0
+      ],
+      [
+        0.0,
+        0.4652970796291453,
+        0.4652970796291453,
+        0.27276300944741855
+      ],
+      [
+        0.0,
+        0.2399781048823025,
+        0.2399781048823025,
+        0.0
+      ],
+      [
+        0.0,
+        0.3658537662755452,
+        0.3658537662755452,
+        0.2399781048823025
+      ],
+      [
+        0.0,
+        0.6645644439288991,
+        0.6645644439288991,
+        0.3658537662755452
+      ],
+      [
+        0.4652970796291453,
+        0.708612530148146,
+        0.708612530148146,
+        0.6645644439288991
+      ],
+      [
+        0.5761608610703055,
+        1.9116149162762608,
+        1.9116149162762608,
+        0.708612530148146
+      ],
+      [
+        0.0,
+        0.3483673606371999,
+        0.3483673606371999,
+        0.0
+      ],
+      [
+        0.0,
+        0.5498133654182228,
+        0.5498133654182228,
+        0.3483673606371999
+      ],
+      [
+        0.0,
+        1.0788131963112617,
+        1.0788131963112617,
+        0.5498133654182228
+      ],
+      [
+        0.0,
+        0.2987578721929274,
+        0.2987578721929274,
+        0.0
+      ],
+      [
+        0.0,
+        0.3489587089647944,
+        0.3489587089647944,
+        0.2987578721929274
+      ],
+      [
+        0.0,
+        0.3154322125914111,
+        0.3154322125914111,
+        0.0
+      ],
+      [
+        0.0,
+        0.1674065496213031,
+        0.1674065496213031,
+        0.0
+      ],
+      [
+        0.0,
+        0.25620405029899423,
+        0.25620405029899423,
+        0.0
+      ],
+      [
+        0.1674065496213031,
+        0.3007297592333392,
+        0.3007297592333392,
+        0.25620405029899423
+      ],
+      [
+        0.0,
+        0.13147281496632338,
+        0.13147281496632338,
+        0.0
+      ],
+      [
+        0.0,
+        0.163403445774058,
+        0.163403445774058,
+        0.13147281496632338
+      ],
+      [
+        0.0,
+        0.32036261751940154,
+        0.32036261751940154,
+        0.163403445774058
+      ],
+      [
+        0.3007297592333392,
+        0.616821854594226,
+        0.616821854594226,
+        0.32036261751940154
+      ],
+      [
+        0.3154322125914111,
+        0.8217252610410162,
+        0.8217252610410162,
+        0.616821854594226
+      ],
+      [
+        0.3489587089647944,
+        1.1273866158762471,
+        1.1273866158762471,
+        0.8217252610410162
+      ],
+      [
+        1.0788131963112617,
+        2.375385457519496,
+        2.375385457519496,
+        1.1273866158762471
+      ],
+      [
+        0.0,
+        0.36766410091078155,
+        0.36766410091078155,
+        0.0
+      ],
+      [
+        0.0,
+        0.17494968999373606,
+        0.17494968999373606,
+        0.0
+      ],
+      [
+        0.0,
+        0.2272603020434129,
+        0.2272603020434129,
+        0.0
+      ],
+      [
+        0.0,
+        0.38277342298772615,
+        0.38277342298772615,
+        0.2272603020434129
+      ],
+      [
+        0.17494968999373606,
+        0.5291411503228399,
+        0.5291411503228399,
+        0.38277342298772615
+      ],
+      [
+        0.0,
+        0.7827531181171762,
+        0.7827531181171762,
+        0.5291411503228399
+      ],
+      [
+        0.36766410091078155,
+        0.9582044278667775,
+        0.9582044278667775,
+        0.7827531181171762
+      ],
+      [
+        0.0,
+        2.498862408546688,
+        2.498862408546688,
+        0.9582044278667775
+      ],
+      [
+        2.375385457519496,
+        3.4369416537027058,
+        3.4369416537027058,
+        2.498862408546688
+      ],
+      [
+        1.9116149162762608,
+        3.6878059980089097,
+        3.6878059980089097,
+        3.4369416537027058
+      ],
+      [
+        2.2609674799783823,
+        6.256490750140878,
+        6.256490750140878,
+        3.6878059980089097
+      ],
+      [
+        0.0,
+        0.4303386217461849,
+        0.4303386217461849,
+        0.0
+      ],
+      [
+        0.0,
+        0.47529292858708316,
+        0.47529292858708316,
+        0.0
+      ],
+      [
+        0.4303386217461849,
+        0.8887713800952066,
+        0.8887713800952066,
+        0.47529292858708316
+      ],
+      [
+        0.0,
+        0.39728856282997405,
+        0.39728856282997405,
+        0.0
+      ],
+      [
+        0.0,
+        0.7383956069421463,
+        0.7383956069421463,
+        0.39728856282997405
+      ],
+      [
+        0.0,
+        0.3635876372734277,
+        0.3635876372734277,
+        0.0
+      ],
+      [
+        0.0,
+        0.8030906891431432,
+        0.8030906891431432,
+        0.3635876372734277
+      ],
+      [
+        0.0,
+        0.9024392476504633,
+        0.9024392476504633,
+        0.8030906891431432
+      ],
+      [
+        0.7383956069421463,
+        1.783438701292743,
+        1.783438701292743,
+        0.9024392476504633
+      ],
+      [
+        0.8887713800952066,
+        2.4092647758198575,
+        2.4092647758198575,
+        1.783438701292743
+      ],
+      [
+        0.0,
+        0.5330977025702129,
+        0.5330977025702129,
+        0.0
+      ],
+      [
+        0.0,
+        0.5752761972236083,
+        0.5752761972236083,
+        0.5330977025702129
+      ],
+      [
+        0.0,
+        1.054192549568301,
+        1.054192549568301,
+        0.5752761972236083
+      ],
+      [
+        0.0,
+        0.09953441931728921,
+        0.09953441931728921,
+        0.0
+      ],
+      [
+        0.0,
+        0.3511162432419968,
+        0.3511162432419968,
+        0.0
+      ],
+      [
+        0.09953441931728921,
+        0.7756056975980888,
+        0.7756056975980888,
+        0.3511162432419968
+      ],
+      [
+        0.0,
+        0.19758956486804688,
+        0.19758956486804688,
+        0.0
+      ],
+      [
+        0.0,
+        0.22816413016862713,
+        0.22816413016862713,
+        0.0
+      ],
+      [
+        0.0,
+        0.49647725582262087,
+        0.49647725582262087,
+        0.22816413016862713
+      ],
+      [
+        0.19758956486804688,
+        0.7797083401893531,
+        0.7797083401893531,
+        0.49647725582262087
+      ],
+      [
+        0.0,
+        0.3603138162023705,
+        0.3603138162023705,
+        0.0
+      ],
+      [
+        0.0,
+        0.27163722906319326,
+        0.27163722906319326,
+        0.0
+      ],
+      [
+        0.0,
+        0.5043749864593867,
+        0.5043749864593867,
+        0.27163722906319326
+      ],
+      [
+        0.3603138162023705,
+        0.89649278951866,
+        0.89649278951866,
+        0.5043749864593867
+      ],
+      [
+        0.7797083401893531,
+        1.3621370818787866,
+        1.3621370818787866,
+        0.89649278951866
+      ],
+      [
+        0.0,
+        1.600432670083294,
+        1.600432670083294,
+        1.3621370818787866
+      ],
+      [
+        0.7756056975980888,
+        2.8809802281473686,
+        2.8809802281473686,
+        1.600432670083294
+      ],
+      [
+        1.054192549568301,
+        4.622763217222831,
+        4.622763217222831,
+        2.8809802281473686
+      ],
+      [
+        2.4092647758198575,
+        8.245520487183134,
+        8.245520487183134,
+        4.622763217222831
+      ],
+      [
+        6.256490750140878,
+        15.962429757176551,
+        15.962429757176551,
+        8.245520487183134
+      ]
+    ],
+    "ivl": [
+      "Figs",
+      "Other berries and fruits of the genus vaccinium n.e.c.",
+      "Pomelos and grapefruits",
+      "Pistachios, in shell",
+      "Cherries",
+      "Strawberries",
+      "Persimmons",
+      "Walnuts, in shell",
+      "Other beans, green",
+      "Papayas",
+      "Coconuts, in shell",
+      "Pears",
+      "Sweet potatoes",
+      "Olives",
+      "Almonds, in shell",
+      "Other stimulant, spice and aromatic crops, n.e.c.",
+      "Tomatoes",
+      "Dates",
+      "Other fruits, n.e.c.",
+      "Peas, green",
+      "Pumpkins, squash and gourds",
+      "Okra",
+      "Other tropical fruits, n.e.c.",
+      "Cucumbers and gherkins",
+      "Watermelons",
+      "Edible roots and tubers with high starch or inulin content, n.e.c., fresh",
+      "Sugar beet",
+      "Cauliflowers and broccoli",
+      "Cantaloupes and other melons",
+      "Carrots and turnips",
+      "Cabbages",
+      "Plums and sloes",
+      "Other citrus fruit, n.e.c.",
+      "Spinach",
+      "Eggplants (aubergines)",
+      "Green garlic",
+      "Apricots",
+      "Peaches and nectarines",
+      "Grapes",
+      "Lemons and limes",
+      "Sugar cane",
+      "Apples",
+      "Bananas",
+      "Potatoes",
+      "Oranges",
+      "Tangerines, mandarins, clementines",
+      "Mangoes, guavas and mangosteens",
+      "Onions and shallots, dry (excluding dehydrated)",
+      "Other vegetables, fresh n.e.c.",
+      "Hempseed",
+      "Kenaf, and other textile bast fibres, raw or retted",
+      "Castor oil seeds",
+      "Linseed",
+      "Other nuts (excluding wild edible nuts and groundnuts), in shell, n.e.c.",
+      "Safflower seed",
+      "Soya beans",
+      "Ginger, raw",
+      "Pigeon peas, dry",
+      "Jute, raw or retted",
+      "Lettuce and chicory",
+      "Maize (corn)",
+      "Wheat",
+      "Rice",
+      "Seed cotton, unginned",
+      "Chillies and peppers, dry (Capsicum spp., Pimenta spp.), raw",
+      "Unmanufactured tobacco",
+      "Groundnuts, excluding shelled",
+      "Sunflower seed",
+      "Other oil seeds, n.e.c.",
+      "Lentils, dry",
+      "Sesame seed",
+      "Sorghum",
+      "Beans, dry",
+      "Peas, dry",
+      "Chick peas, dry",
+      "Millet",
+      "Rape or colza seed",
+      "Barley",
+      "Other pulses n.e.c."
+    ],
+    "leaves": [
+      19,
+      39,
+      57,
+      55,
+      11,
+      68,
+      53,
+      76,
+      38,
+      48,
+      14,
+      50,
+      72,
+      35,
+      0,
+      45,
+      74,
+      16,
+      41,
+      52,
+      59,
+      34,
+      46,
+      15,
+      77,
+      17,
+      69,
+      10,
+      7,
+      8,
+      6,
+      56,
+      40,
+      67,
+      18,
+      22,
+      2,
+      49,
+      21,
+      27,
+      70,
+      1,
+      3,
+      58,
+      37,
+      73,
+      32,
+      36,
+      47,
+      24,
+      26,
+      9,
+      30,
+      42,
+      62,
+      66,
+      20,
+      54,
+      25,
+      29,
+      31,
+      78,
+      61,
+      63,
+      13,
+      75,
+      23,
+      71,
+      43,
+      28,
+      64,
+      65,
+      5,
+      51,
+      12,
+      33,
+      60,
+      4,
+      44
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="kpi-grid" aria-label="Project statistics">
+    <article class="card kpi-card">
+        <span class="kpi-label">Crop Recommendation Data</span>
+        <strong class="kpi-value">2,200 rows</strong>
+        <span class="kpi-sub">22 crops &bull; 8 columns</span>
+    </article>
+    <article class="card kpi-card accent-brown">
+        <span class="kpi-label">Pakistan Crops Data</span>
+        <strong class="kpi-value">4,202 rows</strong>
+        <span class="kpi-sub">79 crops &bull; 1961&ndash;2024</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">ML Model Families</span>
+        <strong class="kpi-value">9 families</strong>
+        <span class="kpi-sub">7 classifiers &bull; 6 regressors &bull; 1 clustering</span>
+    </article>
+    <article class="card kpi-card accent-brown">
+        <span class="kpi-label">Best Models (CV Selected)</span>
+        <strong class="kpi-value">Random Forest</strong>
+        <span class="kpi-sub">97.27% test accuracy (clf) &bull; Best CV RMSE (reg)</span>
+    </article>
+</section>
+
+<section class="grid-three" aria-label="Module shortcuts">
+    <article class="card">
+        <div class="card-header">
+            <h2>1. Crop Recommendation</h2>
+        </div>
+        <div class="card-body">
+            <p class="muted-text" style="margin-bottom: 12px;">
+                Multi-class classification across 7 models to recommend top-3 suitable crops from soil NPK, pH, and weather.
+            </p>
+            <a href="{{ url_for('page.crop_recommendation') }}" class="btn btn-primary btn-sm">Open Module</a>
+        </div>
+    </article>
+
+    <article class="card">
+        <div class="card-header">
+            <h2>2. Yield Prediction</h2>
+        </div>
+        <div class="card-body">
+            <p class="muted-text" style="margin-bottom: 12px;">
+                Regression across 6 models trained chronologically on national FAOSTAT Pakistan crop records (kg/ha).
+            </p>
+            <a href="{{ url_for('page.yield_prediction') }}" class="btn btn-primary btn-sm">Open Module</a>
+        </div>
+    </article>
+
+    <article class="card">
+        <div class="card-header">
+            <h2>3. Crop Clustering</h2>
+        </div>
+        <div class="card-body">
+            <p class="muted-text" style="margin-bottom: 12px;">
+                Agglomerative Hierarchical Clustering (Ward linkage) grouping 79 crops by area and yield patterns.
+            </p>
+            <a href="{{ url_for('page.crop_clustering') }}" class="btn btn-primary btn-sm">Open Module</a>
+        </div>
+    </article>
+</section>
+
+<section class="grid-two">
+    <article class="card">
+        <div class="card-header">
+            <h2>Recent Prediction History</h2>
+            <a href="{{ url_for('page.history') }}" class="btn btn-sm">View All</a>
+        </div>
+        <div class="card-body" id="recentHistoryContainer">
+            <div class="empty-state-box">
+                No predictions loaded yet. Run a prediction in Crop Recommendation or Yield Prediction to see recent records here.
+            </div>
+        </div>
+    </article>
+
+    <article class="card">
+        <div class="card-header">
+            <h2>Dataset Summary</h2>
+            <a href="{{ url_for('page.dataset_info') }}" class="btn btn-sm">Details</a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Dataset</th>
+                            <th>Rows</th>
+                            <th>Crops</th>
+                            <th>Target</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>crop_recommendation.csv</code></td>
+                            <td>2,200</td>
+                            <td>22</td>
+                            <td><code>label</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>pak_crops.csv</code></td>
+                            <td>4,202</td>
+                            <td>79</td>
+                            <td><code>yield_kg_per_ha</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </article>
+</section>
+{% endblock %}

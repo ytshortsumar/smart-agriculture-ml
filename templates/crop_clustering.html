@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Crop Clustering{% endblock %}
+{% block page_title %}Crop Clustering (Hierarchical Ward){% endblock %}
+
+{% block content %}
+<div id="clusteringErrorAlert" class="alert alert-error hidden" role="alert"></div>
+
+<section class="kpi-grid" id="clusterMetricsBox">
+    <article class="card kpi-card">
+        <span class="kpi-label">Algorithm</span>
+        <strong class="kpi-value" style="font-size: 1.15rem;">Agglomerative (Ward)</strong>
+        <span class="kpi-sub">Euclidean distance &bull; 3 clusters</span>
+    </article>
+    <article class="card kpi-card accent-brown">
+        <span class="kpi-label">Silhouette Score</span>
+        <strong class="kpi-value" id="silhouetteScoreVal">--</strong>
+        <span class="kpi-sub">Higher (closer to 1) means better-separated clusters</span>
+    </article>
+    <article class="card kpi-card">
+        <span class="kpi-label">Davies-Bouldin Index</span>
+        <strong class="kpi-value" id="daviesBouldinVal">--</strong>
+        <span class="kpi-sub">Lower (closer to 0) means tighter, distinct clusters</span>
+    </article>
+</section>
+
+<section class="grid-three" id="clusterSummaryGrid">
+    <article class="card">
+        <div class="card-body">
+            <div class="empty-state-box">Cluster summaries will load from the backend API.</div>
+        </div>
+    </article>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h2>Hierarchical Clustering Dendrogram (79 Crops)</h2>
+    </div>
+    <div class="card-body">
+        <p class="muted-text" style="margin-bottom: 12px;">
+            The dendrogram shows how crops merge step-by-step based on <code>log1p</code>-transformed mean area, mean yield, and yield standard deviation.
+        </p>
+        <div id="dendrogramContainer" class="dendrogram-box">
+            <div class="empty-state-box">Dendrogram data will be rendered here from <code>/api/clustering/dendrogram</code>.</div>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h2>Crop Cluster Assignments</h2>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <label for="clusterFilter" class="muted-text" style="font-weight: 600;">Filter:</label>
+            <select id="clusterFilter" style="padding: 5px 8px; border: 1px solid var(--border-color); border-radius: 4px;">
+                <option value="all">All Clusters</option>
+                <option value="0">Cluster 0</option>
+                <option value="1">Cluster 1</option>
+                <option value="2">Cluster 2</option>
+            </select>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Crop</th>
+                        <th>Crop Group</th>
+                        <th>Cluster</th>
+                        <th>Mean Area (ha)</th>
+                        <th>Mean Yield (kg/ha)</th>
+                        <th>Yield Std (kg/ha)</th>
+                    </tr>
+                </thead>
+                <tbody id="clusterTableBody">
+                    <tr>
+                        <td colspan="6" class="muted-text">Loading crop cluster assignments...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/clustering.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Dataset Information{% endblock %}
+{% block page_title %}Dataset Information{% endblock %}
+
+{% block content %}
+<div id="datasetErrorAlert" class="alert alert-error hidden" role="alert"></div>
+<section class="grid-two" id="datasetInfoGrid">
+    <article class="card">
+        <div class="card-body">
+            <div class="empty-state-box">Loading dataset metadata from <code>/api/dataset-info</code>...</div>
+        </div>
+    </article>
+</section>
+{% endblock %}

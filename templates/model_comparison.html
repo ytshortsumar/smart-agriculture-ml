@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Model Comparison{% endblock %}
+{% block page_title %}Model Comparison{% endblock %}
+
+{% block content %}
+<div id="comparisonErrorAlert" class="alert alert-error hidden" role="alert"></div>
+
+<section class="card">
+    <div class="card-header">
+        <h2>1. Classification Models (Crop Recommendation)</h2>
+        <span class="badge badge-green" id="compBestClsBadge">7 Classifiers</span>
+    </div>
+    <div class="card-body">
+        <div class="chart-box">
+            <canvas id="classificationChart" aria-label="Classification model comparison chart"></canvas>
+        </div>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>CV Macro F1</th>
+                        <th>Test Accuracy</th>
+                        <th>Macro Precision</th>
+                        <th>Macro Recall</th>
+                        <th>Macro F1</th>
+                        <th>Weighted F1</th>
+                    </tr>
+                </thead>
+                <tbody id="classificationTableBody">
+                    <tr>
+                        <td colspan="7" class="muted-text">Loading classification metrics...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h2>2. Regression Models (Yield Prediction)</h2>
+        <span class="badge badge-green" id="compBestRegBadge">6 Regressors</span>
+    </div>
+    <div class="card-body">
+        <div class="chart-box">
+            <canvas id="regressionChart" aria-label="Regression model comparison chart"></canvas>
+        </div>
+        <p class="muted-text" style="margin-bottom: 14px;">
+            Note: Regression test years are 2012&ndash;2024, so test RMSE/MAE are higher than 1961&ndash;2011 cross-validation errors due to future-year extrapolation.
+        </p>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>CV RMSE</th>
+                        <th>Test MAE</th>
+                        <th>Test RMSE</th>
+                        <th>Test R&sup2;</th>
+                    </tr>
+                </thead>
+                <tbody id="regressionTableBody">
+                    <tr>
+                        <td colspan="5" class="muted-text">Loading regression metrics...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h2>3. Clustering Evaluation (Agglomerative Ward)</h2>
+        <span class="badge badge-green" id="compClusterMetricsBadge">3 Clusters</span>
+    </div>
+    <div class="card-body">
+        <p class="muted-text" id="compClusterExplanation" style="margin-bottom: 14px;">
+            Silhouette Score measures how well-separated clusters are (closer to 1 is better). Davies-Bouldin Index measures cluster overlap (closer to 0 is better).
+        </p>
+        <div class="chart-box" style="height: 260px;">
+            <canvas id="clusteringChart" aria-label="Clustering cluster size chart"></canvas>
+        </div>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Cluster ID</th>
+                        <th>Crop Count</th>
+                        <th>Mean Area (ha)</th>
+                        <th>Mean Yield (kg/ha)</th>
+                        <th>Mean Yield Std (kg/ha)</th>
+                    </tr>
+                </thead>
+                <tbody id="clusteringSummaryBody">
+                    <tr>
+                        <td colspan="5" class="muted-text">Loading clustering metrics...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/comparison.js') }}"></script>
+{% endblock %}
