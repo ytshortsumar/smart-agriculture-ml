@@ -139,6 +139,12 @@ python -m pytest -v
 ### Dashboard
 ![Dashboard](screenshots/dashboard.png)
 
+### Crop Recommendation
+![Crop Recommendation](screenshots/crop-recommendation.png)
+
+### Yield Prediction
+![Yield Prediction](screenshots/yield-prediction.png)
+
 ### Crop Clustering
 ![Crop Clustering](screenshots/crop-clustering.png)
 
